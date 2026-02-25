@@ -1,0 +1,16 @@
+[Unit]
+Description=Solakon ONE Telegram Bot
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/solakon_bot
+ExecStart=/home/pi/solakon_bot/venv/bin/python bot.py
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
